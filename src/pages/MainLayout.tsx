@@ -1,5 +1,6 @@
 import { Box, Flex } from "@chakra-ui/react";
 import Header from "@components/Header";
+import MobileMenu from "@components/MobileMenu";
 import Sidebar from "@components/Sidebar";
 import React from "react";
 import { Outlet } from "react-router-dom";
@@ -11,9 +12,9 @@ const MainLayout: React.FC = () => {
         <Flex>
             <Box
                 as="aside"
+                display={{ base: "none", md: "block" }}
                 position="fixed"
-                width={{ base: "0", md: sidebarWidth }}
-                zIndex={{ base: "overlay", md: "auto" }}
+                width={sidebarWidth}
                 height="100vh"
             >
                 <Sidebar />
@@ -24,6 +25,7 @@ const MainLayout: React.FC = () => {
                     <Outlet />
                 </Box>
             </Flex>
+            <MobileMenu />
         </Flex>
     );
 };
