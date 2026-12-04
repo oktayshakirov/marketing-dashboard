@@ -1,6 +1,6 @@
 import { Box, Flex, Heading, VStack } from "@chakra-ui/react";
 import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
-import { Bar, BarChart, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Map from "../../contexts/WorldMap.json";
 import Card from "../Card";
 
@@ -24,8 +24,14 @@ const MapChartWithBarChart = () => {
     ];
 
     return (
-        <Card width={"95%"} overflow={"hidden"}>
-            <Flex height={400} width={"100%"} justifyContent={"center"} gap={35}>
+        <Card width={{ base: "100%", md: "95%" }} overflow={"hidden"}>
+            <Flex
+                direction={{ base: "column", lg: "row" }}
+                height={{ lg: 400 }}
+                width={"100%"}
+                justifyContent={"center"}
+                gap={{ base: 4, lg: 35 }}
+            >
                 <ComposableMap projection="geoMercator">
                     <Geographies geography={Map}>
                         {({ geographies }) =>
@@ -55,20 +61,22 @@ const MapChartWithBarChart = () => {
                         </Marker>
                     ))}
                 </ComposableMap>
-                <Flex width={"50%"} alignItems={"center"}>
-                    <VStack>
+                <Flex width={{ base: "100%", lg: "50%" }} alignItems={"center"}>
+                    <VStack width="100%">
                         <Box textAlign="center" mb="20px">
                             <Heading as="h3" size="md">
                                 Sales by Locations
                             </Heading>
                         </Box>
-                        <BarChart width={550} height={300} data={barChartData}>
-                            <XAxis dataKey="name" />
-                            <YAxis />
-                            <Tooltip />
+                        <ResponsiveContainer width="100%" height={300}>
+                            <BarChart data={barChartData}>
+                                <XAxis dataKey="name" />
+                                <YAxis />
+                                <Tooltip />
 
-                            <Bar dataKey="visitors" fill="#82ca9d" stroke="gray" />
-                        </BarChart>
+                                <Bar dataKey="visitors" fill="#82ca9d" stroke="gray" />
+                            </BarChart>
+                        </ResponsiveContainer>
                     </VStack>
                 </Flex>
             </Flex>

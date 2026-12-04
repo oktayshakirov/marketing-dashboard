@@ -1,4 +1,4 @@
-import { Box, Button, HStack, Image, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Flex, HStack, Image, Text, VStack } from "@chakra-ui/react";
 import Card from "@components/Card";
 import { useClient } from "@contexts/useClientContext";
 import { useEffect, useState } from "react";
@@ -43,13 +43,13 @@ const Overview = () => {
                 {/* Placeholder for Client Images */}
                 <HStack spacing="4">
                     {/* Adjust spacing as needed */}
-                    <Image src="./placeholder.png" width={250} alt="Client Logo" />
-                    <Image src="./placeholder.png" width={250} alt="Client Logo" />
-                    <Image src="./placeholder.png" width={250} alt="Client Logo" />
+                    <Image src="./placeholder.png" width={250} minW="0" alt="Client Logo" />
+                    <Image src="./placeholder.png" width={250} minW="0" alt="Client Logo" />
+                    <Image src="./placeholder.png" width={250} minW="0" alt="Client Logo" />
                 </HStack>
 
                 {/* Social Media and Website Links */}
-                <HStack spacing={3}>
+                <Flex wrap="wrap" gap={3}>
                     <Button leftIcon={<FaGlobe />} colorScheme="green">
                         Website
                     </Button>
@@ -68,7 +68,7 @@ const Overview = () => {
                     <Button leftIcon={<FaTwitter />} colorScheme="blue">
                         Twitter
                     </Button>
-                </HStack>
+                </Flex>
             </VStack>
         </Card>
     );

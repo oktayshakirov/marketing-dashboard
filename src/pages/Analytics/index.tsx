@@ -30,40 +30,48 @@ const Analytics: React.FC = () => {
 
     return (
         <Flex direction={{ base: "column", md: "row" }} justify="center" wrap="wrap" gap={4}>
-            <Flex justifyContent="space-between" alignItems="center" width={"96%"}>
+            <Flex
+                direction={{ base: "column", lg: "row" }}
+                justifyContent="space-between"
+                alignItems="center"
+                gap={3}
+                width={{ base: "100%", md: "96%" }}
+            >
                 <Box>
-                    <Button m={1} size="md">
+                    <Button m={1} size={{ base: "sm", md: "md" }}>
                         All
                     </Button>
-                    <Button m={1} size="md">
+                    <Button m={1} size={{ base: "sm", md: "md" }}>
                         1 Month
                     </Button>
-                    <Button m={1} size="md">
+                    <Button m={1} size={{ base: "sm", md: "md" }}>
                         6 Month
                     </Button>
-                    <Button m={1} size="md">
+                    <Button m={1} size={{ base: "sm", md: "md" }}>
                         1 Year
                     </Button>
                 </Box>
-                <Flex mr={7}>
-                    <FormLabel htmlFor="startDate" style={{ fontSize: "18px" }}>
+                <Flex mr={{ base: 0, lg: 7 }} alignItems="center" gap={2}>
+                    <FormLabel htmlFor="startDate" display={{ base: "none", md: "block" }} fontSize="18px" m={0}>
                         Start:
                     </FormLabel>
                     <Input
                         type="date"
                         id="startDate"
+                        aria-label="Start date"
                         onChange={(e) => handleStartDateChange(e.target.value)}
                         value={selectedStartDate || "2024-01-10"}
                         style={{ border: "1px solid #gray", borderRadius: "5px" }}
                         size="sm"
                     />
 
-                    <FormLabel htmlFor="endDate" style={{ marginLeft: "10px", fontSize: "18px" }}>
+                    <FormLabel htmlFor="endDate" display={{ base: "none", md: "block" }} fontSize="18px" m={0}>
                         End:
                     </FormLabel>
                     <Input
                         type="date"
                         id="endDate"
+                        aria-label="End date"
                         onChange={(e) => handleEndDateChange(e.target.value)}
                         value={selectedEndDate || "2024-02-09"}
                         style={{ border: "1px solid #gray", borderRadius: "5px" }}

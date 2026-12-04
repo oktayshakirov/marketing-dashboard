@@ -107,7 +107,7 @@ const Board: React.FC<BoardProps> = ({ columns, moveTask }) => {
     return (
         <DndProvider backend={HTML5Backend}>
             <Box>
-                <Flex>
+                <Flex direction={{ base: "column", md: "row" }} gap={{ base: 4, md: 0 }}>
                     {columns.map((column, columnIndex) => (
                         <Box
                             key={column.id}
@@ -115,7 +115,7 @@ const Board: React.FC<BoardProps> = ({ columns, moveTask }) => {
                             p="4"
                             border="1px solid #ccc"
                             borderRadius="md"
-                            mr="4"
+                            mr={{ base: 0, md: 4 }}
                             backgroundColor="#f4f5f7"
                         >
                             <Heading as="h2" mb="3" fontSize="lg" fontWeight="bold" color="gray.700">

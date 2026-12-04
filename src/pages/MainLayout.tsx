@@ -9,12 +9,18 @@ const MainLayout: React.FC = () => {
 
     return (
         <Flex>
-            <Box as="aside" position="fixed" width={sidebarWidth} height="100vh">
+            <Box
+                as="aside"
+                position="fixed"
+                width={{ base: "0", md: sidebarWidth }}
+                zIndex={{ base: "overlay", md: "auto" }}
+                height="100vh"
+            >
                 <Sidebar />
             </Box>
-            <Flex direction="column" flex="1" ml={{ base: "0", md: sidebarWidth }}>
+            <Flex direction="column" flex="1" minW="0" ml={{ base: "0", md: sidebarWidth }}>
                 <Header />
-                <Box as="main" p="4" flex="1" overflowY="auto">
+                <Box as="main" p="4" pb={{ base: "20", md: "4" }} flex="1" overflowY="auto">
                     <Outlet />
                 </Box>
             </Flex>

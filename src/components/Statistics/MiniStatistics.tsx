@@ -45,7 +45,7 @@ const MiniStatistics: React.FC<MiniStatisticsProps> = ({ keyName, icon, prefix, 
 
     return (
         <Card width={{ base: "100%", md: "23%" }}>
-            <Flex flexDirection="row" align="center" justify="center" p="1rem">
+            <Flex flexDirection="row" align="center" justify="center" p={{ base: 0, md: "1rem" }}>
                 <Stat me="auto">
                     <StatLabel fontSize="sm" color="gray.400" fontWeight="bold" pb=".1rem">
                         {data.title}

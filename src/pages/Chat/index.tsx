@@ -16,7 +16,7 @@ import React from "react";
 
 const Chat: React.FC = () => {
     return (
-        <Card style={{ height: "85vh" }}>
+        <Card height={{ base: "calc(100dvh - 170px)", md: "85vh" }} p={{ base: 2, md: 5 }}>
             <MainContainer responsive>
                 <Sidebar position="left" scrollable={true}>
                     <ConversationList>

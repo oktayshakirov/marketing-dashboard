@@ -87,7 +87,7 @@ const Board: React.FC = () => {
     };
 
     return (
-        <Box p="4">
+        <Box p={{ base: 0, md: 4 }}>
             <BoardComponent columns={columns} moveTask={moveTask} />
         </Box>
     );

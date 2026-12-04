@@ -88,7 +88,7 @@ const Sidebar: React.FC = () => {
                 <DrawerContent>
                     <DrawerHeader>Menu</DrawerHeader>
                     <DrawerBody>
-                        <VStack align="stretch" spacing="3">
+                        <VStack align="stretch" spacing="3" onClick={onClose}>
                             <SidebarLink icon={<ViewIcon />} to="/" children="Overview" />
                             <SidebarLink icon={<AttachmentIcon />} to="/summary" children="Summary" />
                             <SidebarLink icon={<SpinnerIcon />} to="/analytics" children="Analytics" />

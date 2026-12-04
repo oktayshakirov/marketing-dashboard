@@ -114,14 +114,14 @@ const Users: React.FC = () => {
                 </Flex>
             </Box>
             <Tabs variant="soft-rounded" colorScheme="teal" onChange={handleTabChange}>
-                <TabList>
+                <TabList overflowX="auto" sx={{ "> button": { flexShrink: 0 } }}>
                     <Tab>All</Tab>
                     <Tab>Admins</Tab>
                     <Tab>Account Managers</Tab>
                     <Tab>Clients</Tab>
                 </TabList>
-                <TabPanels>
-                    <TabPanel>
+                <TabPanels overflowX="auto">
+                    <TabPanel px={{ base: 0, md: 4 }}>
                         <Table variant="simple" color={textColor}>
                             <Thead>
                                 <Tr color="gray.400">
@@ -156,7 +156,7 @@ const Users: React.FC = () => {
                             </Tbody>
                         </Table>
                     </TabPanel>
-                    <TabPanel>
+                    <TabPanel px={{ base: 0, md: 4 }}>
                         <Table variant="simple" color={textColor}>
                             <Thead>
                                 <Tr color="gray.400">
@@ -198,7 +198,7 @@ const Users: React.FC = () => {
                             </Tbody>
                         </Table>
                     </TabPanel>
-                    <TabPanel>
+                    <TabPanel px={{ base: 0, md: 4 }}>
                         <Table variant="simple" color={textColor}>
                             <Thead>
                                 <Tr color="gray.400">
@@ -240,7 +240,7 @@ const Users: React.FC = () => {
                             </Tbody>
                         </Table>
                     </TabPanel>
-                    <TabPanel>
+                    <TabPanel px={{ base: 0, md: 4 }}>
                         <Table variant="simple" color={textColor}>
                             <Thead>
                                 <Tr color="gray.400">

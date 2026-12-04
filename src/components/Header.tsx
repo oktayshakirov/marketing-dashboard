@@ -85,13 +85,14 @@ const Header = () => {
                     <MenuButton
                         as={Button}
                         rightIcon={<ChevronDownIcon />}
+                        minW="0"
                         bg={glassyBg}
                         borderRadius="10px"
                         boxShadow="0 4px 6px rgba(0, 0, 0, 0.1)"
                         backdropFilter="blur(10px)"
                         _hover={{ bg: hoverBg, boxShadow: "0 6px 8px rgba(0, 0, 0, 0.15)" }}
                     >
-                        {selectedClient ? selectedClient.name : "Select Client"}
+                        <Text isTruncated>{selectedClient ? selectedClient.name : "Select Client"}</Text>
                     </MenuButton>
                     <MenuList>
                         {clients.map((client) => (
@@ -103,13 +104,18 @@ const Header = () => {
                 </Menu>
 
                 {/* Right Side: User Info and Notifications */}
-                <Flex alignItems="center">
+                <Flex alignItems="center" flexShrink={0}>
                     {/* Avatar and User */}
 
                     <Link to="/profile">
                         <Flex alignItems="center" mr="2">
-                            <Avatar name={user.name} mr="1" />
-                            <Flex direction="column" alignItems="flex-start" ml="1">
+                            <Avatar name={user.name} size={{ base: "sm", md: "md" }} mr="1" />
+                            <Flex
+                                display={{ base: "none", md: "flex" }}
+                                direction="column"
+                                alignItems="flex-start"
+                                ml="1"
+                            >
                                 <Text noOfLines={1} fontWeight="bold">
                                     {user.name}
                                 </Text>
@@ -147,7 +153,7 @@ const Header = () => {
                     </Menu>
 
                     {/* Notifications */}
-                    <Flex position="relative" alignItems="center" mr="4">
+                    <Flex position="relative" alignItems="center" mr={{ base: "0", md: "4" }}>
                         <Notifications />
                     </Flex>
                 </Flex>

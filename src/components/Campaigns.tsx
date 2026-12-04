@@ -96,7 +96,7 @@ const CampaignsTable: React.FC = () => {
                                 <Tr>
                                     <Td>
                                         <Flex alignItems="center" justifyContent="space-between">
-                                            <Text>{campaign.name}</Text>
+                                            <Text mr={2}>{campaign.name}</Text>
                                             <Flex>
                                                 <IconButton
                                                     aria-label="Edit"
